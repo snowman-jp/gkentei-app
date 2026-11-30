@@ -14,11 +14,12 @@ for(let i=1;i<=4;i++){
  vm.runInNewContext(fs.readFileSync('questions-deep-'+i+'.js','utf8'),context,{filename:'questions-deep-'+i+'.js'});
  vm.runInNewContext(fs.readFileSync('questions-traps-'+i+'.js','utf8'),context,{filename:'questions-traps-'+i+'.js'});
 }
+for(const file of ['syllabus-map-202612.js','questions-202612-legal.js','questions-202612-technical.js','questions-202612-applied.js'])vm.runInNewContext(fs.readFileSync(file,'utf8'),context,{filename:file});
 const start=html.indexOf('const QUESTIONS=['),end=html.indexOf('const KEY=',start);
 assert(start>=0&&end>start,'Question bank not found');
 vm.runInNewContext(html.slice(start,end)+'\nthis.BANK=QUESTIONS;',context,{filename:'index.html'});
 const bank=context.BANK;
-assert.equal(bank.length,300);
+assert.equal(bank.length,400);
 assert.equal(context.GK_EXTRA_RAW.length,200);
 assert.equal(context.GK_EXAM_UPGRADES.length,200);
 assert.equal(context.GK_DEEP_QUESTIONS.length,200);
@@ -28,8 +29,8 @@ const originalBlock=html.slice(start,html.indexOf('];\n// IDs',start)+1);
 let checksum=2166136261;
 for(let i=0;i<originalBlock.length;i++){checksum^=originalBlock.charCodeAt(i);checksum=Math.imul(checksum,16777619);}
 assert.equal((checksum>>>0).toString(16).padStart(8,'0'),'d279f020','Original questions 1–100 were edited');
-assert.equal(new Set(bank.map(q=>q.id)).size,300);
-assert.equal(new Set(bank.map(q=>q.q)).size,300);
+assert.equal(new Set(bank.map(q=>q.id)).size,400);
+assert.equal(new Set(bank.map(q=>q.q)).size,400);
 const positions=[0,0,0,0],required=['intuition','conclusion','basics','example','point'];
 for(let i=0;i<bank.length;i++){
  const q=bank[i];assert.equal(q.id,i+1,'Stable question ID');
@@ -40,8 +41,8 @@ for(let i=0;i<bank.length;i++){
  assert.equal(q.lesson.wrong[q.a],null,'Correct answer is not a distractor: '+q.id);
  assert(q.lesson.wrong.every((x,n)=>n===q.a||(typeof x==='string'&&x.length>0)),'Non-empty distractor explanation: '+q.id);
  for(const key of required)assert(typeof q.lesson[key]==='string'&&q.lesson[key].trim().length>0,'Explanation '+key+': '+q.id);
- assert(q.syllabus?.version,'Syllabus version: '+q.id);
- if(q.id>100){
+ assert.equal(q.syllabus?.version,'1.4');assert(Number.isInteger(q.syllabus.item)&&q.syllabus.item>=1&&q.syllabus.item<=(q.syllabus.domain==='技術'?37:18),'Valid syllabus item: '+q.id);
+ if(q.id>100&&q.id<=300){
   const at=q.id-101,deep=context.GK_DEEP_QUESTIONS[at],traps=context.GK_DEEP_TRAPS[at];
   assert.equal(q.q,deep[0],'Question is not redesigned: '+q.id);
   assert.equal(q.contentVersion,'deep-rewrite-2026-11','Missing rewrite marker: '+q.id);
@@ -60,8 +61,13 @@ for(let i=0;i<bank.length;i++){
  else assert(q.lesson.basics.length>0,'Original question intact: '+q.id);
  positions[q.a]++;
 }
-assert.deepEqual(positions,[75,77,74,74],'Answer position balance including original questions');
-assert.equal(positions.reduce((a,b)=>a+b,0),300);
+assert.deepEqual(positions,[100,102,99,99],'Answer position balance including original questions');
+assert.equal(positions.reduce((a,b)=>a+b,0),400);
 assert(html.includes("const KEY='gkentei-trainer-v3-exam-original'"),'Keep existing local history');
 assert(html.includes("src=\"cloud-sync.js\""),'Keep cloud-sync');
-console.log('OK: 300 questions, 200 deep rewrites, 600 reviewed distractors, unique IDs, original bank checksum, five lesson sections, cloud history key');
+assert.equal(new Set(bank.filter(q=>q.syllabus.domain==='技術').map(q=>q.syllabus.item)).size,37);
+assert.equal(new Set(bank.filter(q=>q.syllabus.domain==='法律・倫理').map(q=>q.syllabus.item)).size,18);
+assert.equal(bank.slice(300).filter(q=>q.syllabus.domain==='法律・倫理').length,40);
+assert(bank.slice(300).filter(q=>q.format==='否定').length>=20);
+assert.equal(new Set(bank.slice(300).map(q=>q.format)).size,6);
+console.log('OK: 400 questions, 55 primary headings, 200 deep rewrites, 600 reviewed distractors, unique IDs, original bank checksum, five lesson sections, cloud history key');
