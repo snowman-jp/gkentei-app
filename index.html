@@ -394,6 +394,15 @@ const QUESTIONS=[
  }
  if(QUESTIONS.length!==400||new Set(QUESTIONS.map(x=>x.id)).size!==400||new Set(QUESTIONS.map(x=>x.q)).size!==400)throw new Error('問題バンクの不整合');
 }
+// JDLA published heading order (internal numbering; not official IDs).
+{
+ const titles={'技術':["人工知能の定義","人工知能分野で議論される問題","探索・推論","知識表現とエキスパートシステム","機械学習","ディープラーニング","教師あり学習","教師なし学習","強化学習","モデルの選択・評価","ニューラルネットワークとディープラーニング","活性化関数","誤差関数","正則化","誤差逆伝播法","最適化手法","全結合層","畳み込み層","正規化層","プーリング層","スキップ結合","回帰結合層","Attention","オートエンコーダ","データ拡張","画像認識","自然言語処理","音声処理","深層強化学習","データ生成","転移学習・ファインチューニング","マルチモーダル","モデルの解釈性","モデルの軽量化","AIプロジェクトの進め方","データの収集・加工・分析・学習","AIに必要な数理・統計知識"],'法律・倫理':["個人情報保護法","著作権法","特許法","不正競争防止法","独占禁止法","AI開発委託契約","AIサービス提供契約","国内外のガイドライン","プライバシー","公平性","安全性とセキュリティ","悪用","透明性","民主主義","環境保護","労働政策","その他の重要な価値","AIガバナンス"]};
+ for(const q of QUESTIONS){
+  const name=titles[q.syllabus.domain]?.[q.syllabus.item-1];
+  if(!name)throw new Error('シラバス分類エラー: '+q.id);
+  q.syllabus={...q.syllabus,title:name};
+ }
+}
 const KEY='gkentei-trainer-v3-exam-original';const QUESTION_IDS=QUESTIONS.map(q=>q.id);
 let originalRaw=null,storageReadFailed=false;try{originalRaw=localStorage.getItem(KEY)}catch(_){storageReadFailed=true}
 let loaded=ReviewCoach.parse(originalRaw,QUESTION_IDS),data=loaded.data;
@@ -483,7 +492,7 @@ for(const [label,key] of [['② 結論','conclusion'],['③ 基礎知識','basic
 const section=document.createElement('details');section.className='lesson-section';const summary=document.createElement('summary');summary.textContent=label;section.append(summary);
 if(key==='wrong'){const list=document.createElement('ul');displayedChoices.forEach(({text,originalIndex},displayIndex)=>{if(originalIndex===q.a)return;const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent='選択肢'+'ABCD'[displayIndex]+'：'+text;const reason=document.createElement('p');reason.textContent=q.lesson.wrong[originalIndex];li.append(strong,reason);list.append(li)});section.append(list)}else{const body=document.createElement('p');body.textContent=q.lesson[key];section.append(body)}
 if(key==='point'){
-const meta=document.createElement('p');meta.className='lesson-meta';meta.textContent='公式シラバス第'+q.syllabus.version+'版：'+q.syllabus.domain+'分野'+(q.syllabus.item===null?'（追加問題。細目番号は未割当）':'・項目'+q.syllabus.item+'（主題の対応）');section.append(meta);
+const meta=document.createElement('p');meta.className='lesson-meta';meta.textContent='公式シラバス第'+q.syllabus.version+'版：'+q.syllabus.domain+'分野'+'：'+q.syllabus.title+'（掲載順の独自番号 '+q.syllabus.item+'・主題対応）';section.append(meta);
 if(Array.isArray(q.sources)&&q.sources.length){const refs=document.createElement('div');refs.className='source-note';const status=document.createElement('p');status.textContent='参考資料（'+q.sourceCheckedOn+'）：'+q.sourceScope;refs.append(status);for(const item of q.sources){const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.title;refs.append(link)}section.append(refs)}
 if(q.legal){const info=document.createElement('div');info.className='legal-note';for(const [name,value] of [['適用条件',q.legal.conditions],['例外・留意点',q.legal.exceptions],['根拠法令',q.legal.basis],['確認状況',q.legal.reviewedOn+'：'+q.legal.verification]]){const p=document.createElement('p');const label=document.createElement('strong');label.textContent=name+'：';p.append(label,document.createTextNode(value));info.append(p)}const link=document.createElement('a');link.href=q.legal.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='e-Govの根拠法令を開く';info.append(link);section.append(info)}
 }root.append(section)
