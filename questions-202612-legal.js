@@ -1,4 +1,4 @@
-// Original legal/ethics questions. Public authority guidance checked 2026-12-01; see review notes for limitations.
+// Original legal/ethics questions; see documented source scope.
 window.GK_NEW_LEGAL = [
   {
     "id": 301,
@@ -28,14 +28,10 @@ window.GK_NEW_LEGAL = [
       {
         "title": "特許庁：AI関連技術の特許審査事例",
         "url": "https://www.jpo.go.jp/system/laws/rule/guideline/patent/ai_jirei.html"
-      },
-      {
-        "title": "特許庁：特許出願の基本",
-        "url": "https://www.jpo.go.jp/system/basic/patent/index.html"
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 302,
@@ -63,16 +59,16 @@ window.GK_NEW_LEGAL = [
     "intuition": "申請書を提出することと、審査を通って権利を得ることは別です。",
     "sources": [
       {
-        "title": "特許庁：特許出願の基本",
-        "url": "https://www.jpo.go.jp/system/basic/patent/index.html"
+        "title": "特許庁：AI関連技術に関する特許審査の事例",
+        "url": "https://www.jpo.go.jp/system/laws/rule/guideline/patent/ai_jirei.html"
       },
       {
-        "title": "特許庁：設定登録の手続",
-        "url": "https://www.jpo.go.jp/system/process/toroku/settei_touroku.html"
+        "title": "特許法（第29条、第30条、第66条：原文参照先）",
+        "url": "https://laws.e-gov.go.jp/law/334AC0000000121"
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 303,
@@ -109,7 +105,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 304,
@@ -139,14 +135,10 @@ window.GK_NEW_LEGAL = [
       {
         "title": "公正取引委員会：独占禁止法Q&A",
         "url": "https://www.jftc.go.jp/dk/dk_qa.html"
-      },
-      {
-        "title": "公正取引委員会：価格設定アルゴリズムに関する会見",
-        "url": "https://www.jftc.go.jp/houdou/teirei/2024/jul_sep/240918.html"
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 305,
@@ -174,12 +166,12 @@ window.GK_NEW_LEGAL = [
     "intuition": "自動化は手段であって、企業の行為が許されるかどうかとは別です。",
     "sources": [
       {
-        "title": "公正取引委員会：独占禁止法の規制内容",
-        "url": "https://www.jftc.go.jp/dk/dkgaiyo/kisei.html"
+        "title": "公正取引委員会：独占禁止法Q&A",
+        "url": "https://www.jftc.go.jp/dk/dk_qa.html"
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 306,
@@ -212,7 +204,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 307,
@@ -245,7 +237,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 308,
@@ -278,7 +270,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 309,
@@ -311,7 +303,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 310,
@@ -344,7 +336,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 311,
@@ -377,7 +369,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 312,
@@ -410,7 +402,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 313,
@@ -449,7 +441,7 @@ window.GK_NEW_LEGAL = [
     "id": 314,
     "item": -10,
     "format": "表読解",
-    "q": "採用AIの評価で、適格者を採用候補と判定した割合が集団Aで90%、Bで60%だった。まず着目すべき指標はどれか。",
+    "q": "採用AIの評価で、実際に適格だった人のうち採用候補と判定された割合を集団別に集計した。まず着目すべき指標はどれか。",
     "correct": "集団間の真陽性率の差",
     "wrong": [
       [
@@ -476,7 +468,23 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "関連する公的ガイドラインの原則を参照したオリジナル応用問題。個別技術・数値の出典ではない。"
+    "sourceScope": "関連する公的ガイドラインの原則を参照したオリジナル応用問題。個別技術・数値の出典ではない。",
+    "table": {
+      "headers": [
+        "集団",
+        "適格者中の採用候補割合"
+      ],
+      "rows": [
+        [
+          "A",
+          "90%"
+        ],
+        [
+          "B",
+          "60%"
+        ]
+      ]
+    }
   },
   {
     "id": 315,
@@ -858,7 +866,7 @@ window.GK_NEW_LEGAL = [
       ],
       [
         "80%",
-        "削減率は15÷20である"
+        "差15kWhを元の20kWhで割ると75%になる。"
       ]
     ],
     "basics": "Aは20kWh、Bは5kWh。削減率は(20−5)÷20×100=75%。kWhは消費電力量の単位で、電力（kW）とは異なる。",
@@ -1202,7 +1210,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 337,
@@ -1235,7 +1243,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 338,
@@ -1268,7 +1276,7 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 339,
@@ -1298,14 +1306,10 @@ window.GK_NEW_LEGAL = [
       {
         "title": "文化庁：AIと著作権",
         "url": "https://www.bunka.go.jp/seisaku/chosakuken/aiandcopyright.html"
-      },
-      {
-        "title": "文化庁：著作権のよくある質問",
-        "url": "https://www.bunka.go.jp/seisaku/bunka_gyosei/kibankyoka/faq/index.html?s=09"
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   },
   {
     "id": 340,
@@ -1338,6 +1342,6 @@ window.GK_NEW_LEGAL = [
       }
     ],
     "sourceCheckedOn": "2026-12-01",
-    "sourceScope": "公的機関の解説・関連原則に基づく確認。個別事案や全施行条文の照合を保証しない。"
+    "sourceScope": "公的機関の解説・検索索引・関連原則を参照。個別事案や全施行条文の照合を保証しない。"
   }
 ];
