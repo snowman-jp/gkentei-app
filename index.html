@@ -134,6 +134,10 @@ body.quiz-active main{padding-top:28px}
 <script src="questions-traps-2.js"></script>
 <script src="questions-traps-3.js"></script>
 <script src="questions-traps-4.js"></script>
+<script src="syllabus-map-202612.js"></script>
+<script src="questions-202612-legal.js"></script>
+<script src="questions-202612-technical.js"></script>
+<script src="questions-202612-applied.js"></script>
 <script>
 const QUESTIONS=[
 {"id":1,"cat":"AI基礎・歴史","q":"チューリングテストについて最も適切な説明はどれか。","o":["機械が意識を有することを科学的に証明する実験","対話による人間と機械の識別可能性を判定する考え方","機械の論理推論速度を定量評価する標準ベンチマーク","ニューラルネットワークの汎化誤差を推定する手法"],"a":1,"e":"チューリングテストは対話の識別可能性に着目する。意識の存在や総合的知能の証明ではない。","lesson":{"intuition":"人と話して区別できるかを通じて、機械の知的な振る舞いを考えるテストです。","conclusion":"チューリングテストは対話の識別可能性に着目する。意識の存在や総合的知能の証明ではない。","basics":"チューリングテスト（Turing test）は対話に基づく判定の考え方です。知的に見える振る舞いと、内面に意識があることは別問題です。","example":"文字だけで相手と会話し、人か機械かを判定する場面を想像してください。自然な返答でも、意識がある証拠にはなりません。","wrong":["意識の存在を科学的に証明する設計ではありません。",null,"論理演算の速さを測る性能試験ではありません。","未知のデータへの誤差である汎化誤差を測る手法ではありません。"],"point":"振る舞いの判定と、意識や知能全体の証明を区別します。中国語の部屋や強いAI・弱いAIとの比較も重要です。"},"syllabus":{"version":"1.4","domain":"技術","item":2}},
@@ -362,6 +366,33 @@ const QUESTIONS=[
  }
  if(QUESTIONS.length!==300||new Set(QUESTIONS.map(x=>x.id)).size!==300)throw new Error('問題バンクのIDが不正です');
 }
+// 2026-12: preserve existing question content, assign primary syllabus topics and append 100 new IDs.
+{
+ const map=window.GK_SYLLABUS_MAP_101_300;
+ if(!Array.isArray(map)||map.length!==200)throw new Error('シラバス対応データの不足');
+ for(let n=0;n<map.length;n++){
+  const code=map[n],q=QUESTIONS[100+n],item=Math.abs(code);
+  if(!q||q.id!==101+n||!Number.isInteger(code)||item<1||item>(code<0?18:37))throw new Error('シラバス対応エラー');
+  q.syllabus={version:'1.4',domain:code<0?'法律・倫理':'技術',item,reviewStatus:'primary-topic'};
+ }
+ const additions=[...(window.GK_NEW_LEGAL||[]),...(window.GK_NEW_TECHNICAL||[]),...(window.GK_NEW_APPLIED||[])];
+ if(additions.length!==100)throw new Error('追加問題の不足');
+ for(const entry of additions){
+  const {id,item,format,q,correct,wrong,basics,example,point}=entry;
+  if(id!==QUESTIONS.length+1||!item||!Array.isArray(wrong)||wrong.length!==3||wrong.some(x=>x.length!==2))throw new Error('追加問題の形式エラー: '+id);
+  const all=[{answer:correct,reason:null},...wrong.map(([answer,reason])=>({answer,reason}))];
+  const offset=id%4,ordered=[...all.slice(offset),...all.slice(0,offset)];
+  if(new Set(all.map(x=>x.answer)).size!==4)throw new Error('選択肢の重複: '+id);
+  const legal=item<0;
+  QUESTIONS.push({id,cat:legal?(item>=-7?'法律・倫理':'AI倫理・ガバナンス'):entry.cat,
+   q,o:ordered.map(x=>x.answer),a:ordered.findIndex(x=>x.reason===null),e:basics,format,
+   contentVersion:'syllabus-400-2026-12-draft',
+   lesson:{intuition:point,conclusion:'正解：'+correct,basics,example,wrong:ordered.map(x=>x.reason),point},
+   syllabus:{version:'1.4',domain:legal?'法律・倫理':'技術',item:Math.abs(item),reviewStatus:'primary-topic'}
+  });
+ }
+ if(QUESTIONS.length!==400||new Set(QUESTIONS.map(x=>x.id)).size!==400||new Set(QUESTIONS.map(x=>x.q)).size!==400)throw new Error('問題バンクの不整合');
+}
 const KEY='gkentei-trainer-v3-exam-original';const QUESTION_IDS=QUESTIONS.map(q=>q.id);
 let originalRaw=null,storageReadFailed=false;try{originalRaw=localStorage.getItem(KEY)}catch(_){storageReadFailed=true}
 let loaded=ReviewCoach.parse(originalRaw,QUESTION_IDS),data=loaded.data;
@@ -440,7 +471,7 @@ function choose(n){if(selection!==null)return;if(!Number.isInteger(n)||n<0||n>=d
 function renderExplanation(q,root){
 const heading=document.createElement('h3');heading.textContent='理解を深める解説';root.append(heading);
 const intro=document.createElement('div');intro.className='lesson-intuition';const title=document.createElement('h4');title.textContent='① ひとことで言うと';const text=document.createElement('p');text.textContent=q.lesson.intuition;intro.append(title,text);root.append(intro);
-for(const [label,key] of [['② 結論','conclusion'],['③ 基礎知識','basics'],['④ 具体例','example'],['⑤ 他の選択肢が違う理由','wrong'],['⑥ G検定の重要ポイント','point']]){
+for(const [label,key] of [['② 結論','conclusion'],['③ 基礎知識','basics'],['④ 具体例','example'],[q.format==='否定'?'⑤ 他の選択肢が適切な理由':'⑤ 他の選択肢が違う理由','wrong'],['⑥ G検定の重要ポイント','point']]){
 const section=document.createElement('details');section.className='lesson-section';const summary=document.createElement('summary');summary.textContent=label;section.append(summary);
 if(key==='wrong'){const list=document.createElement('ul');displayedChoices.forEach(({text,originalIndex},displayIndex)=>{if(originalIndex===q.a)return;const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent='選択肢'+'ABCD'[displayIndex]+'：'+text;const reason=document.createElement('p');reason.textContent=q.lesson.wrong[originalIndex];li.append(strong,reason);list.append(li)});section.append(list)}else{const body=document.createElement('p');body.textContent=q.lesson[key];section.append(body)}
 if(key==='point'){
