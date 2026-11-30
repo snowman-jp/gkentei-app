@@ -1,7 +1,7 @@
 // Provisional primary-topic mapping against JDLA's published 37 technical / 18 legal-ethical headings (2026-12-01).
 // Negative values indicate legal/ethics, positive values technical. Not a claim of keyword-level completeness.
 window.GK_SYLLABUS_MAP_101_300 = Object.freeze([
- [1,2,2,4,6,4,4,4,3,3],
+ [2,2,2,4,6,4,4,4,3,3],
  [3,3,3,3,3,3,3,4,2,27],
  [7,8,5,5,7,7,7,7,7,7],
  [7,7,10,10,36,10,10,10,10,36],
