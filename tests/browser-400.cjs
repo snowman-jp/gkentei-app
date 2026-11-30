@@ -19,7 +19,7 @@ const root=path.join(__dirname,'..'),KEY='gkentei-trainer-v3-exam-original';
   const page=await browser.newPage({viewport:{width:390,height:844},timezoneId:'Asia/Tokyo'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
-  await page.goto(origin);assert.equal(await page.evaluate(()=>QUESTIONS.length),400);
+  await page.goto(origin);assert.equal(await page.evaluate(()=>QUESTIONS.length),450);
   const legacy={history:[{id:1,ok:true,at:'2026-11-01T00:00:00Z'},{id:300,ok:false,at:'2026-11-02T00:00:00Z'}],wrong:[300],sets:29};
   await page.evaluate(({KEY,legacy})=>localStorage.setItem(KEY,JSON.stringify(legacy)),{KEY,legacy});
   await page.reload();assert.equal(await page.textContent('#attempts'),'2');
@@ -47,18 +47,18 @@ const root=path.join(__dirname,'..'),KEY='gkentei-trainer-v3-exam-original';
   assert.match(await page.textContent('#resultScore'),/1 \/ 1/);
   const results=await page.evaluate(()=>{
    const failed=[];
-   for(let id=301;id<=400;id++){
+   for(let id=301;id<=450;id++){
     start('review',[id]);const n=displayedChoices.findIndex(c=>c.originalIndex===queue[i].a);document.querySelectorAll('#choices button')[n].click();
     if(!session[0]?.ok||document.querySelectorAll('.lesson-section').length!==5||document.querySelectorAll('.lesson-section li').length!==3)failed.push(id);
    }
    return {failed,seen:data.history.filter(r=>r.id>=301).length};
   });
-  assert.deepEqual(results.failed,[]);assert.equal(results.seen,102);
+  assert.deepEqual(results.failed,[]);assert.equal(results.seen,152);
   await page.reload();const restored=await page.evaluate(()=>({history:data.history,sets:data.sets,wrong:data.wrong}));
-  assert.deepEqual(restored.history.slice(0,2),legacy.history);assert.equal(restored.history.length,104);assert.equal(restored.sets,29);assert.deepEqual(restored.wrong,[300]);
+  assert.deepEqual(restored.history.slice(0,2),legacy.history);assert.equal(restored.history.length,154);assert.equal(restored.sets,29);assert.deepEqual(restored.wrong,[300]);
   await page.click('#start');for(let n=0;n<5;n++){await page.locator('#choices button').nth(await page.evaluate(()=>displayedChoices.findIndex(c=>c.originalIndex===queue[i].a))).click();await page.click('#next')}
   assert.match(await page.textContent('#resultScore'),/5 \/ 5/);
   await page.click('#returnHome');assert.equal(await page.textContent('#sets'),'30');
-  assert.deepEqual(errors,[]);console.log('PASS 400 bank, 100 new answers, four responsive tables, negative explanation, source links, reload, old records, retry, five-question session and no browser errors');
+  assert.deepEqual(errors,[]);console.log('PASS 450 bank, 150 new answers, four responsive tables, negative explanation, source links, reload, old records, retry, five-question session and no browser errors');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
