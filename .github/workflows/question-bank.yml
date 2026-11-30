@@ -22,3 +22,14 @@ jobs:
           node tests/coach.test.cjs
           node tests/onboarding-admin.test.cjs
           node tests/cloud-settings.test.cjs
+          node --test tests/cloud-roundtrip-400.test.cjs
+      - name: Install pinned browser test dependency
+        run: npm install --no-save --no-package-lock playwright@1.51.1
+      - name: Browser acceptance test (offline application, no real user data)
+        run: |
+          if command -v google-chrome >/dev/null; then
+            CHROMIUM_PATH="$(command -v google-chrome)" node tests/browser-400.cjs
+          else
+            npx playwright install --with-deps chromium
+            node tests/browser-400.cjs
+          fi
