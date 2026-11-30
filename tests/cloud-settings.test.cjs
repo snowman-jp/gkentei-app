@@ -92,3 +92,12 @@ test('Automatic synchronization is enabled only after a successful user-approved
  assert.ok(script.indexOf('if(changed){')<auto);
  assert.ok(script.indexOf('if(!automatic&&!window.confirm(')<auto);
 });
+
+test('Semantic duplicate keys accept IDs 1 through 400 and reject out-of-range IDs',()=>{
+ const match=script.match(/function semanticKey\(row\)\{[\s\S]*?\n\}/);assert.ok(match);
+ const key=vm.runInNewContext('('+match[0]+')');
+ const at='2026-12-01T00:00:00Z';
+ for(const id of [1,100,101,300,301,400])assert.equal(key({id,ok:true,at}),key({question_id:String(id),is_correct:true,answered_at:at}));
+ for(const id of [0,401,-1,1.5])assert.equal(key({id,ok:true,at}),null);
+ assert.notEqual(key({id:400,ok:true,at}),null);
+});
