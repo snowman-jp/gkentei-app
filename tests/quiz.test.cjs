@@ -86,3 +86,28 @@ test('Every added question scores correctly and saves its own ID',()=>{
  assert.equal(a.saved().history.length,100);
  const reload=app(a.saved());assert.equal(reload.node('attempts').textContent,'100');
 });
+
+test('New numeric tables render and clear; negative stem explains the correct direction',()=>{
+ const a=app();
+ for(const id of [314,359,386,400]){
+  a.run("start('review',["+id+"])");
+  const table=a.node('questionTable');assert.equal(table.classList.contains('hidden'),false);
+  assert.equal(table.children[0].tagName,'table');
+  assert.equal(table.children[0].children[0].tagName,'thead');
+  assert.equal(table.children[0].children[1].tagName,'tbody');
+  assert.ok(table.textContent.length>0);
+ }
+ a.run("start('review',[302]);choose(displayedChoices.findIndex(c=>c.originalIndex===queue[i].a))");
+ assert.equal(a.node('questionTable').classList.contains('hidden'),true);
+ assert.equal(a.node('questionTable').children.length,0);
+ assert.match(a.node('feedback').children[1].textContent,/不適切な記述/);
+ const sections=a.node('feedback').children[2].children.filter(x=>x.tagName==='details');
+ assert.match(sections[3].children[0].textContent,/他の選択肢が適切な理由/);
+ assert.match(sections[4].textContent,/参考資料（2026-12-01）/);
+});
+test('Existing and new answer history, review flags and completed sets survive reload',()=>{
+ const old=[{id:1,ok:true,at:'2026-11-01T01:00:00Z'},{id:100,ok:true,at:'2026-11-02T01:00:00Z'},{id:101,ok:false,at:'2026-11-03T01:00:00Z'},{id:300,ok:true,at:'2026-11-04T01:00:00Z'}];
+ const a=app({history:old,wrong:[101],sets:29});
+ a.run("start('review',[400]);choose(displayedChoices.findIndex(c=>c.originalIndex!==queue[i].a));finish()");
+ const b=app(a.saved());assert.deepEqual(b.saved().history.slice(0,4),old);assert.equal(b.saved().history.at(-1).id,400);assert.equal(b.saved().sets,29);assert.deepEqual(b.saved().wrong,[101,400]);
+});
