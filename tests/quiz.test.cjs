@@ -108,6 +108,6 @@ test('New numeric tables render and clear; negative stem explains the correct di
 test('Existing and new answer history, review flags and completed sets survive reload',()=>{
  const old=[{id:1,ok:true,at:'2026-11-01T01:00:00Z'},{id:100,ok:true,at:'2026-11-02T01:00:00Z'},{id:101,ok:false,at:'2026-11-03T01:00:00Z'},{id:300,ok:true,at:'2026-11-04T01:00:00Z'}];
  const a=app({history:old,wrong:[101],sets:29});
- a.run("start('review',[400]);choose(displayedChoices.findIndex(c=>c.originalIndex!==queue[i].a));finish()");
- const b=app(a.saved());assert.deepEqual(b.saved().history.slice(0,4),old);assert.equal(b.saved().history.at(-1).id,450);assert.equal(b.saved().sets,29);assert.deepEqual(b.saved().wrong,[101,400]);
+ a.run("start('review',[450]);choose(displayedChoices.findIndex(c=>c.originalIndex!==queue[i].a));finish()");
+ const b=app(a.saved());assert.deepEqual(b.saved().history.slice(0,4),old);assert.equal(b.saved().history.at(-1).id,450);assert.equal(b.saved().sets,29);assert.deepEqual(b.saved().wrong,[101,450]);
 });
