@@ -20,10 +20,10 @@ function app(seedData){
  for(const match of html.matchAll(/<script src="((?:questions-|syllabus-map-)[^"]+\.js)"/g)){vm.runInContext(fs.readFileSync(path.join(__dirname,'..',match[1]),'utf8'),context);}
  vm.runInContext(script,context);return {run:code=>vm.runInContext(code,context),node:id=>elements.get(id),saved:()=>JSON.parse(saved.get('gkentei-trainer-v3-exam-original'))};
 }
-test('400 stable IDs, four unique choices and one answer; 400 complete six-part lessons',()=>{
- const a=app();assert.equal(a.run('QUESTIONS.length'),400);assert.equal(a.run('new Set(QUESTIONS.map(q=>q.id)).size'),400);
+test('450 stable IDs, four unique choices and one answer; 450 complete six-part lessons',()=>{
+ const a=app();assert.equal(a.run('QUESTIONS.length'),450);assert.equal(a.run('new Set(QUESTIONS.map(q=>q.id)).size'),450);
  assert.equal(a.run('QUESTIONS.every((q,i)=>q.id===i+1&&q.o.length===4&&new Set(q.o).size===4&&Number.isInteger(q.a)&&q.a>=0&&q.a<4)'),true);
- assert.equal(a.run('QUESTIONS.filter(q=>q.lesson).length'),400);
+ assert.equal(a.run('QUESTIONS.filter(q=>q.lesson).length'),450);
  assert.equal(a.run("QUESTIONS.filter(q=>q.lesson).every(q=>['intuition','conclusion','basics','example','point'].every(k=>q.lesson[k].length>0)&&q.lesson.wrong.length===4&&q.lesson.wrong[q.a]===null&&q.lesson.wrong.filter(Boolean).length===3)"),true);
 });
 test('all questions can score correctly after shuffle; all 24 permutations occur; double answer is ignored',()=>{
@@ -79,12 +79,12 @@ test('legal metadata matches verified effective law revisions and source evidenc
 });
 
 test('Every added question scores correctly and saves its own ID',()=>{
- const a=app();for(let id=301;id<=400;id++){
+ const a=app();for(let id=301;id<=450;id++){
  a.run("start('review',["+id+"]);choose(displayedChoices.findIndex(c=>c.originalIndex===queue[i].a))");
  assert.equal(a.run('session[0].ok'),true);assert.equal(a.run('session[0].id'),id);
  }
- assert.equal(a.saved().history.length,100);
- const reload=app(a.saved());assert.equal(reload.node('attempts').textContent,'100');
+ assert.equal(a.saved().history.length,150);
+ const reload=app(a.saved());assert.equal(reload.node('attempts').textContent,'150');
 });
 
 test('New numeric tables render and clear; negative stem explains the correct direction',()=>{
@@ -109,5 +109,5 @@ test('Existing and new answer history, review flags and completed sets survive r
  const old=[{id:1,ok:true,at:'2026-11-01T01:00:00Z'},{id:100,ok:true,at:'2026-11-02T01:00:00Z'},{id:101,ok:false,at:'2026-11-03T01:00:00Z'},{id:300,ok:true,at:'2026-11-04T01:00:00Z'}];
  const a=app({history:old,wrong:[101],sets:29});
  a.run("start('review',[400]);choose(displayedChoices.findIndex(c=>c.originalIndex!==queue[i].a));finish()");
- const b=app(a.saved());assert.deepEqual(b.saved().history.slice(0,4),old);assert.equal(b.saved().history.at(-1).id,400);assert.equal(b.saved().sets,29);assert.deepEqual(b.saved().wrong,[101,400]);
+ const b=app(a.saved());assert.deepEqual(b.saved().history.slice(0,4),old);assert.equal(b.saved().history.at(-1).id,450);assert.equal(b.saved().sets,29);assert.deepEqual(b.saved().wrong,[101,400]);
 });
