@@ -1,4 +1,4 @@
-name: Verify G-Kentei 300 question bank
+name: Verify G-Kentei 450 question bank
 on:
   pull_request:
   push:
@@ -15,10 +15,21 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify 300 original questions and all answer explanations
+      - name: Verify 450 questions and all answer explanations
         run: |
           node tests/question-bank.test.cjs
           node tests/quiz.test.cjs
           node tests/coach.test.cjs
           node tests/onboarding-admin.test.cjs
           node tests/cloud-settings.test.cjs
+          node --test tests/cloud-roundtrip-400.test.cjs
+      - name: Install pinned browser test dependency
+        run: npm install --no-save --no-package-lock playwright@1.51.1
+      - name: Browser acceptance test (offline application, no real user data)
+        run: |
+          if command -v google-chrome >/dev/null; then
+            CHROMIUM_PATH="$(command -v google-chrome)" node tests/browser-400.cjs
+          else
+            npx playwright install --with-deps chromium
+            node tests/browser-400.cjs
+          fi

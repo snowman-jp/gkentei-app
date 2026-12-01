@@ -98,7 +98,7 @@ function semanticKey(row){
  const id=Number(row.id??row.question_id);
  const correct=row.ok??row.is_correct;
  const at=Date.parse(row.at??row.answered_at);
- if(!Number.isInteger(id)||id<1||id>100||typeof correct!=='boolean'||!Number.isFinite(at))return null;
+ if(!Number.isInteger(id)||id<1||id>450||typeof correct!=='boolean'||!Number.isFinite(at))return null;
  return id+'|'+String(at)+'|'+correct;
 }
 async function eventUUID(row,index){
