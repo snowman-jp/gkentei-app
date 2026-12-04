@@ -74,9 +74,65 @@ body.quiz-active main{padding-top:28px}
 .brand-footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .brand-footer .brand-tagline{margin-top:3px}
 </style>
+<script>
+/* S. Works Kyoto: first-party analytics preference, independent of app data. */
+(function () {
+  'use strict';
+  const KEY = 'swk.analytics.exclude.v1';
+  const PARAM = 'swk-analytics';
+  const mode = new URLSearchParams(location.search).get(PARAM);
+  const modes = ['exclude','include','exclude-all','include-all','done-exclude','done-include','test-exclude','test-include'];
+  const setup = modes.includes(mode);
+  window.__swkAnalyticsExcluded = function () {
+    if (setup) return true;
+    try { return localStorage.getItem(KEY) === '1'; } catch (_) { return false; }
+  };
+  if (!setup) return;
+  function notice(title, message) {
+    function show() {
+      const el = document.createElement('dialog');
+      el.setAttribute('aria-label', title);
+      el.style.cssText = 'box-sizing:border-box;width:min(90vw,400px);border:1px solid #dbe5ed;border-radius:18px;padding:24px;color:#172b40;background:white;box-shadow:0 20px 80px #10203026;text-align:center;font:16px/1.7 system-ui,sans-serif';
+      const h = document.createElement('h2'); h.textContent = title; h.style.cssText='font-size:20px;margin:0 0 12px';
+      const p = document.createElement('p'); p.textContent = message;
+      const a = document.createElement('a'); a.href = '/'; a.textContent = '通常の画面へ'; a.style.cssText='display:block;margin-top:20px;padding:12px;border-radius:12px;background:#176ca7;color:#fff;text-decoration:none;font-weight:600';
+      el.append(h,p,a); document.body.append(el);
+      if (typeof el.showModal === 'function') el.showModal(); else el.setAttribute('open','');
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',show,{once:true}); else show();
+  }
+  if (mode.startsWith('done-') || mode.startsWith('test-')) {
+    const excluded = mode.endsWith('exclude');
+    try {
+      if ((localStorage.getItem(KEY) === '1') !== excluded) throw new Error('preference unavailable');
+      notice(mode.startsWith('test-') ? 'このサイトの設定テスト完了' : '一括設定完了',
+        excluded ? 'このブラウザの開発者アクセスを集計対象から除外しました。' : 'このブラウザの通常集計を再開しました。');
+    } catch (_) { notice('設定を確認できませんでした','ブラウザのサイトデータ保存が許可されているか確認してください。'); }
+    return;
+  }
+  const excluded = mode.startsWith('exclude');
+  const all = mode.endsWith('-all');
+  try {
+    if (excluded) localStorage.setItem(KEY,'1'); else localStorage.removeItem(KEY);
+    if ((localStorage.getItem(KEY) === '1') !== excluded) throw new Error('storage unavailable');
+  } catch (_) {
+    notice('設定が中断されました','このサイトに設定を保存できませんでした。サイトデータ保存を許可してから専用URLを開き直してください。');
+    return;
+  }
+  const action = excluded ? 'exclude' : 'include';
+  const production = location.hostname === 'gkentei-app-self.vercel.app';
+  if (all && production) {
+    const referrer = document.createElement('meta'); referrer.name='referrer'; referrer.content='no-referrer'; document.head.append(referrer);
+    location.replace('https://my-growth-ai.vercel.app/?' + PARAM + '=' + action + '-all');
+  } else {
+    location.replace('/?' + PARAM + '=test-' + action);
+  }
+})();
+</script>
 <script type="text/javascript">
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   window.va('beforeSend', function (event) {
+    if (window.__swkAnalyticsExcluded()) return null;
     if (event.type !== 'pageview' || window.location.hostname !== 'gkentei-app-self.vercel.app') return null;
     const url = new URL(event.url);
     if (url.pathname !== '/' && url.pathname !== '/index.html') return null;
