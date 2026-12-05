@@ -49,3 +49,6 @@ S. Works Kyoto の公開アプリでは、Vercel の Hobby プランで Web Anal
 - 最下部の ✦ page views はトップページの読み込み回数。本人を含め、解析除外設定用URLは対象外。Vercel Analytics は既存設定を維持。
 - アプリ別かつ preview/production 別に既存 Supabase の swk_brand.app_access_counter と swk-app-counter Edge Function で集計。過去PV初期値は 40（Vercel Analytics確認値）。公開直前に再照合し二重加算を防止。公開 anon key のみ使用。学習・対戦・報告等のデータや識別情報は送らない。
 - 現行本番コミットから独立した作業ブランチで変更。プレビュー配信 HTTP 200 とカウンター/既存解析コードを確認。実ブラウザの加算表示は未検証。本番公開とmain統合は承認後のみ。既存開発ブランチを上書きしない。
+
+### 本番公開記録（2026-12-05）
+ユーザー承認済み。本番デプロイ dpl_Ezb5yjoG6VDbyMN2ekS38tQyRB29、公開ソース 4d7038588b5dce60aff499409ac0c51ba82ca964、初期値 40 PV。従来の本番URLでHTTP 200・共通カウンターと既存Analyticsコードの配信を確認。実機表示は未検証。mainとは差分があるため強制上書きせず、次の改修ではこの本番コミットのカウンターを引き継ぐ。
